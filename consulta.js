@@ -17,7 +17,9 @@ document.getElementById("formBusca").addEventListener("submit", function(event) 
     let resultados = document.getElementById("resultados");
 
     let encontrados = objetos.filter(objeto =>
-        objeto.descricao.toLowerCase().includes(busca)
+        (objeto.descricao.toLowerCase().includes(busca) ||
+        objeto.categoria.toLowerCase().includes(busca)) &&
+        objeto.status != "Devolvido"
     );
 
     if (encontrados.length == 0) {
