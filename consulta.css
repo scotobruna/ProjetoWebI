@@ -1,11 +1,11 @@
 body {
-    background-color: #f5f7fa;
+    background-color: #f4f8fc;
     color: #25364a;
     font-family: Arial, sans-serif;
 }
 
 .navbar {
-    background-color: #16354f !important;
+    background-color: #173b57 !important;
     padding: 18px 0;
 }
 
@@ -20,76 +20,92 @@ main {
 }
 
 section {
-    background-color: transparent;
     padding: 25px 0;
-    border-radius: 0;
-    margin-bottom: 25px;
-    box-shadow: none;
+    margin-bottom: 30px;
 }
 
 section.text-center {
-    background: linear-gradient(135deg, #16354f, #285d7c);
+    background: linear-gradient(135deg, #173b57, #32799a);
     color: white;
-    padding: 65px 30px;
-    border-radius: 16px;
+    padding: 70px 30px;
+    border-radius: 20px;
     margin-top: 35px;
+    position: relative;
+    overflow: hidden;
 }
 
 section.text-center h1 {
     color: white;
-    font-size: 36px;
-    margin-bottom: 18px;
+    font-size: 38px;
+    font-weight: bold;
+    margin-bottom: 20px;
 }
 
 section.text-center p {
-    color: #e0eaf1;
-    font-size: 17px;
-    max-width: 600px;
+    color: #e4f1f8;
+    font-size: 18px;
+    max-width: 650px;
     margin: 0 auto;
 }
 
 h2 {
-    color: #16354f;
-    font-size: 23px;
+    color: #173b57;
+    font-size: 24px;
     font-weight: bold;
     margin-bottom: 20px;
 }
 
 #formBusca {
     background-color: white;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #e1e7ed;
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid #dce7f0;
+    box-shadow: 0 5px 18px rgba(23, 59, 87, 0.08);
 }
 
 .form-control {
     padding: 14px;
-    border-radius: 8px;
+    border-radius: 10px;
+    border: 1px solid #d5e1eb;
+}
+
+.form-control:focus {
+    border-color: #32799a;
+    box-shadow: 0 0 0 3px rgba(50, 121, 154, 0.15);
 }
 
 .btn-primary {
-    background-color: #1c4968;
-    border-color: #1c4968;
+    background-color: #173b57;
+    border-color: #173b57;
     padding: 12px 25px;
-    border-radius: 8px;
+    border-radius: 10px;
+    font-weight: bold;
 }
 
 .btn-primary:hover {
-    background-color: #286181;
-    border-color: #286181;
+    background-color: #32799a;
+    border-color: #32799a;
 }
 
 #resultados {
     background-color: white;
     padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #e1e7ed;
-    color: #657587;
+    border-radius: 16px;
+    border: 1px solid #dce7f0;
+    box-shadow: 0 5px 18px rgba(23, 59, 87, 0.06);
+    color: #53677b;
+}
+
+section:last-of-type {
+    background-color: #e5f0f8;
+    padding: 30px;
+    border-radius: 16px;
+    border-left: 6px solid #f2b544;
 }
 
 footer {
-    background-color: #16354f !important;
+    background-color: #173b57 !important;
     color: white;
-    padding: 22px !important;
+    padding: 25px !important;
     margin-top: 40px;
 }
