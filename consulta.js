@@ -27,11 +27,11 @@ document.getElementById("formBusca").addEventListener("submit", function(event) 
 
         encontrados.forEach(objeto => {
             resultados.innerHTML += `
-                <div class="mb-3">
+                <div class="resultado-item">
                     <h3>${objeto.descricao}</h3>
-                    <p>Categoria: ${objeto.categoria}</p>
-                    <p>Data encontrada: ${objeto.dataEncontrado}</p>
-                    <p>Status: ${objeto.status}</p>
+                    <p><strong>Categoria:</strong> ${objeto.categoria}</p>
+                    <p><strong>Data encontrada:</strong> ${objeto.dataEncontrado}</p>
+                    <span class="status-objeto">${objeto.status}</span>
                 </div>
             `;
         });

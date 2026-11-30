@@ -151,3 +151,34 @@ footer {
     padding: 25px !important;
     margin-top: 30px;
 }
+
+.resultado-item {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #f2b544;
+    box-shadow: 0 5px 15px rgba(23, 59, 87, 0.06);
+}
+
+.resultado-item h3 {
+    color: #173b57;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.resultado-item p {
+    color: #53677b;
+    margin-bottom: 12px;
+}
+
+.status-objeto {
+    display: inline-block;
+    background-color: #eaf3f8;
+    color: #173b57;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
