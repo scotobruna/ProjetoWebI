@@ -112,10 +112,16 @@ function listarDevolucoesNaTabela() {
         tabela.innerHTML = "";
 
         devolucoes.forEach(function(devolucao) {
+            let objeto = objetos.find(function(registro) {
+                return registro.id == devolucao.objetoId;
+            });
+
+            let descricaoObjeto = objeto ? objeto.descricao : "Objeto não encontrado";
+
             tabela.innerHTML += `
                 <tr>
                     <td>${devolucao.id}</td>
-                    <td>${devolucao.objetoId}</td>
+                    <td>${descricaoObjeto}</td>
                     <td>${devolucao.dataDevolucao || "Não informada"}</td>
                     <td>${devolucao.situacao}</td>
                     <td>
@@ -123,6 +129,20 @@ function listarDevolucoesNaTabela() {
                         <button class="btn btn-danger btn-sm" onclick="excluirDevolucao(${devolucao.id})">Excluir</button>
                     </td>
                 </tr>
+            `;
+        });
+    }
+}
+
+function preencherSelecaoObjetos() {
+    let selecao = document.getElementById("objetoId");
+
+    if (selecao) {
+        selecao.innerHTML = '<option value="">Selecione um objeto</option>';
+
+        objetos.forEach(function(objeto) {
+            selecao.innerHTML += `
+                <option value="${objeto.id}">${objeto.descricao}</option>
             `;
         });
     }
@@ -138,12 +158,33 @@ function abrirEdicao(titulo, campos, valores, salvar) {
     let conteudo = "";
 
     campos.forEach(function(campo, i) {
-        conteudo += `
-            <div class="mb-3">
-                <label class="form-label">${campo.label}</label>
-                <input type="${campo.tipo}" id="campo${i}" class="form-control" value="${valores[i] || ""}" required>
-            </div>
-        `;
+        if (campo.tipo == "select") {
+            let opcoes = '<option value="">Selecione um objeto</option>';
+
+            campo.opcoes.forEach(function(opcao) {
+                opcoes += `
+                    <option value="${opcao.value}" ${opcao.value == valores[i] ? "selected" : ""}>
+                        ${opcao.text}
+                    </option>
+                `;
+            });
+
+            conteudo += `
+                <div class="mb-3">
+                    <label class="form-label">${campo.label}</label>
+                    <select id="campo${i}" class="form-control" required>
+                        ${opcoes}
+                    </select>
+                </div>
+            `;
+        } else {
+            conteudo += `
+                <div class="mb-3">
+                    <label class="form-label">${campo.label}</label>
+                    <input type="${campo.tipo}" id="campo${i}" class="form-control" value="${valores[i] || ""}" required>
+                </div>
+            `;
+        }
     });
 
     document.body.innerHTML += `
@@ -271,8 +312,15 @@ function editarDevolucao(id) {
         return registro.id == id;
     });
 
+    let opcoesObjetos = objetos.map(function(objeto) {
+        return {
+            value: objeto.id,
+            text: objeto.descricao
+        };
+    });
+
     abrirEdicao("Editar devolução", [
-        {label: "Objeto", tipo: "number"},
+        {label: "Objeto", tipo: "select", opcoes: opcoesObjetos},
         {label: "Data da devolução", tipo: "date"},
         {label: "Situação", tipo: "text"}
     ], [
@@ -339,6 +387,8 @@ if (formLinha) {
 let formDevolucao = document.getElementById("formDevolucao");
 
 if (formDevolucao) {
+    preencherSelecaoObjetos();
+
     formDevolucao.addEventListener("submit", function(event) {
         event.preventDefault();
 

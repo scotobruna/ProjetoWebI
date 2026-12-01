@@ -5,15 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BusFind - Devoluções</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-<header class="bg-primary text-white p-4">
-    <h2>BusFind</h2>
-    <p>Achados e Perdidos</p>
+<header class="cabecalho">
+    <div class="container">
+        <h2>BusFind</h2>
+        <p>Achados e Perdidos</p>
+    </div>
 </header>
 
-<nav class="navbar navbar-expand bg-light">
+<nav class="navbar navbar-expand navbar-dark">
     <div class="container">
         <a class="nav-link" href="index.html">Objetos</a>
         <a class="nav-link" href="linhas.html">Linhas</a>
@@ -21,41 +24,63 @@
     </div>
 </nav>
 
-<main class="container mt-4">
+<main class="container py-4">
 
-    <h3>Cadastro de Devoluções</h3>
+    <section class="painel">
+        <div class="titulo-secao">
+            <h3>Cadastro de devoluções</h3>
+            <p>Registre a devolução dos objetos aos seus proprietários.</p>
+        </div>
 
-    <form id="formDevolucao">
-        <label>Objeto:</label>
-        <input type="number" id="objetoId" class="form-control" required>
+        <form id="formDevolucao">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label>Objeto:</label>
+                    <select id="objetoId" class="form-control" required>
+                        <option value="">Selecione um objeto</option>
+                    </select>
+                </div>
 
-        <label>Data da devolução:</label>
-        <input type="date" id="dataDevolucao" class="form-control" required>
+                <div class="col-md-4">
+                    <label>Data da devolução:</label>
+                    <input type="date" id="dataDevolucao" class="form-control" required>
+                </div>
 
-        <label>Situação:</label>
-        <input type="text" id="situacao" class="form-control" required>
+                <div class="col-md-4">
+                    <label>Situação:</label>
+                    <input type="text" id="situacao" class="form-control" required>
+                </div>
+            </div>
 
-        <button type="submit" class="btn btn-primary mt-3">Cadastrar devolução</button>
-    </form>
+            <button type="submit" class="btn btn-primary mt-3">Cadastrar devolução</button>
+        </form>
+    </section>
 
-    <h3 class="mt-4">Devoluções cadastradas</h3>
+    <section class="painel mt-4">
+        <div class="titulo-secao">
+            <h3>Devoluções cadastradas</h3>
+            <p>Consulte e gerencie as devoluções registradas.</p>
+        </div>
 
-    <table class="table table-striped table-bordered">
-        <thead class="table-dark">
-            <tr>
-                <th>ID</th>
-                <th>Objeto</th>
-                <th>Data da devolução</th>
-                <th>Situação</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody id="tabelaDevolucoes"></tbody>
-    </table>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Objeto</th>
+                        <th>Data da devolução</th>
+                        <th>Situação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="tabelaDevolucoes"></tbody>
+            </table>
+        </div>
+    </section>
 
 </main>
 
-<footer class="bg-dark text-white text-center p-3">
+<footer>
     BusFind - Achados e Perdidos
 </footer>
 

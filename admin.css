@@ -1,0 +1,191 @@
+body {
+    background-color: #f4f8fc;
+    color: #26394d;
+    font-family: Arial, sans-serif;
+}
+
+.cabecalho {
+    background-color: #173b57;
+    color: white;
+    padding: 22px 0;
+}
+
+.cabecalho h2 {
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.cabecalho p {
+    color: #e2eff7;
+    margin-bottom: 0;
+}
+
+.navbar {
+    background-color: #173b57;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar .nav-link {
+    color: #e2eff7;
+    padding: 12px 16px;
+    font-size: 15px;
+}
+
+.navbar .nav-link:hover {
+    color: #f2b544;
+}
+
+main {
+    max-width: 1100px;
+}
+
+.painel {
+    background-color: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(23,59,87,0.05);
+    border: 1px solid #e5edf3;
+}
+
+.titulo-secao {
+    border-bottom: 1px solid #e8eef3;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+}
+
+.titulo-secao h3 {
+    color: #173b57;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.titulo-secao p {
+    color: #718397;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #344b60;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    border: 1px solid #dce5ed;
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #32799a;
+    box-shadow: 0 0 0 3px rgba(50,121,154,0.10);
+}
+
+.btn {
+    font-size: 13px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: #f2b544;
+    border-color: #f2b544;
+    color: #173b57;
+}
+
+.btn-primary:hover {
+    background-color: #dfaa3c;
+    border-color: #dfaa3c;
+    color: #173b57;
+}
+
+.table {
+    margin-bottom: 0;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.table thead th {
+    background-color: #173b57;
+    color: white;
+    font-weight: bold;
+    padding: 13px;
+    border-color: #173b57;
+}
+
+.table td {
+    padding: 12px;
+    color: #42576b;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > td {
+    background-color: #f7fafd;
+}
+
+.table-bordered {
+    border-color: #e5edf3;
+}
+
+.btn-warning {
+    background-color: #f2b544;
+    border-color: #f2b544;
+    color: #173b57;
+}
+
+.btn-warning:hover {
+    background-color: #dfaa3c;
+    border-color: #dfaa3c;
+    color: #173b57;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+    border-color: #d9534f;
+}
+
+.btn-danger:hover {
+    background-color: #c3423e;
+    border-color: #c3423e;
+}
+
+.btn-sm {
+    padding: 5px 9px;
+    font-size: 12px;
+    border-radius: 6px;
+}
+
+.email-contato {
+    color: #53677b;
+    font-size: 14px;
+}
+
+footer {
+    background-color: #173b57;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+@media (max-width: 576px) {
+    .painel {
+        padding: 18px;
+    }
+
+    .titulo-secao h3 {
+        font-size: 20px;
+    }
+
+    .navbar .nav-link {
+        padding: 10px;
+        font-size: 13px;
+    }
+}
